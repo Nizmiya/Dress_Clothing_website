@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-dm-sans);
+  --font-serif: var(--font-cormorant);
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: #faf7f2;
+  --foreground: #2d2a26;
+  --card: #ffffff;
+  --card-foreground: #2d2a26;
+  --popover: #ffffff;
+  --popover-foreground: #2d2a26;
+  --primary: #4a1942;
+  --primary-foreground: #faf7f2;
+  --secondary: #f4e4e0;
+  --secondary-foreground: #4a1942;
+  --muted: #f0ebe3;
+  --muted-foreground: #6b6560;
+  --accent: #c9a962;
+  --accent-foreground: #2d2a26;
+  --destructive: #c44536;
+  --border: #e8e0d4;
+  --input: #e8e0d4;
+  --ring: #4a1942;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Show hover-only UI on touch devices */
+  @media (hover: none) {
+    .hover-reveal {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+  }
+
+  .glass-nav {
+    background: rgba(250, 247, 242, 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .gradient-hero {
+    background: linear-gradient(
+      135deg,
+      #faf7f2 0%,
+      #f4e4e0 40%,
+      #ede4d8 100%
+    );
+  }
+
+  .gradient-plum {
+    background: linear-gradient(135deg, #4a1942 0%, #6b2d5c 100%);
+  }
+
+  .gradient-gold {
+    background: linear-gradient(135deg, #c9a962 0%, #dfc88a 100%);
+  }
+
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .product-image-transition {
+    transition: opacity 0.5s ease, transform 0.6s ease;
+  }
+}
